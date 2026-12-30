@@ -1594,3 +1594,29 @@ select option { color: #000; }
     0 0 0 3px color-mix(in srgb, var(--ios-accent) 16%, transparent),
     inset 0 1px 2px rgba(16, 24, 40, 0.05);
 }
+
+/* Full-screen Chrome card opened from chat: edge-to-edge, premium chrome */
+.browser-zoom-in {
+  border-radius: 0;
+}
+@media (min-width: 768px) {
+  .browser-zoom-in {
+    border-radius: 26px;
+  }
+}
+/* Clean, app-like scroll surfaces everywhere */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--ios-accent) 26%, transparent);
+}
+/* Slim, quiet scrollbars on desktop */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
