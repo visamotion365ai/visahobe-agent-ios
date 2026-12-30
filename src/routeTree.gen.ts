@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiBrowseRouteImport } from './routes/api/browse'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiChromiumRouteImport } from './routes/api/chromium'
+import { Route as ApiCoarenaRouteImport } from './routes/api/coarena'
+import { Route as ApiE2bRunRouteImport } from './routes/api/e2b-run'
 import { Route as ApiExtractDocRouteImport } from './routes/api/extract-doc'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiImageRouteImport } from './routes/api/image'
@@ -39,6 +41,16 @@ const ApiChatRoute = ApiChatRouteImport.update({
 const ApiChromiumRoute = ApiChromiumRouteImport.update({
   id: '/api/chromium',
   path: '/api/chromium',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiCoarenaRoute = ApiCoarenaRouteImport.update({
+  id: '/api/coarena',
+  path: '/api/coarena',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiE2bRunRoute = ApiE2bRunRouteImport.update({
+  id: '/api/e2b-run',
+  path: '/api/e2b-run',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiExtractDocRoute = ApiExtractDocRouteImport.update({
@@ -83,6 +95,8 @@ export interface FileRoutesByFullPath {
   '/api/browse': typeof ApiBrowseRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chromium': typeof ApiChromiumRoute
+  '/api/coarena': typeof ApiCoarenaRoute
+  '/api/e2b-run': typeof ApiE2bRunRoute
   '/api/extract-doc': typeof ApiExtractDocRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image': typeof ApiImageRoute
@@ -96,6 +110,8 @@ export interface FileRoutesByTo {
   '/api/browse': typeof ApiBrowseRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chromium': typeof ApiChromiumRoute
+  '/api/coarena': typeof ApiCoarenaRoute
+  '/api/e2b-run': typeof ApiE2bRunRoute
   '/api/extract-doc': typeof ApiExtractDocRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image': typeof ApiImageRoute
@@ -110,6 +126,8 @@ export interface FileRoutesById {
   '/api/browse': typeof ApiBrowseRoute
   '/api/chat': typeof ApiChatRoute
   '/api/chromium': typeof ApiChromiumRoute
+  '/api/coarena': typeof ApiCoarenaRoute
+  '/api/e2b-run': typeof ApiE2bRunRoute
   '/api/extract-doc': typeof ApiExtractDocRoute
   '/api/health': typeof ApiHealthRoute
   '/api/image': typeof ApiImageRoute
@@ -125,6 +143,8 @@ export interface FileRouteTypes {
     | '/api/browse'
     | '/api/chat'
     | '/api/chromium'
+    | '/api/coarena'
+    | '/api/e2b-run'
     | '/api/extract-doc'
     | '/api/health'
     | '/api/image'
@@ -138,6 +158,8 @@ export interface FileRouteTypes {
     | '/api/browse'
     | '/api/chat'
     | '/api/chromium'
+    | '/api/coarena'
+    | '/api/e2b-run'
     | '/api/extract-doc'
     | '/api/health'
     | '/api/image'
@@ -151,6 +173,8 @@ export interface FileRouteTypes {
     | '/api/browse'
     | '/api/chat'
     | '/api/chromium'
+    | '/api/coarena'
+    | '/api/e2b-run'
     | '/api/extract-doc'
     | '/api/health'
     | '/api/image'
@@ -165,6 +189,8 @@ export interface RootRouteChildren {
   ApiBrowseRoute: typeof ApiBrowseRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiChromiumRoute: typeof ApiChromiumRoute
+  ApiCoarenaRoute: typeof ApiCoarenaRoute
+  ApiE2bRunRoute: typeof ApiE2bRunRoute
   ApiExtractDocRoute: typeof ApiExtractDocRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiImageRoute: typeof ApiImageRoute
@@ -202,6 +228,20 @@ declare module '@tanstack/react-router' {
       path: '/api/chromium'
       fullPath: '/api/chromium'
       preLoaderRoute: typeof ApiChromiumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/coarena': {
+      id: '/api/coarena'
+      path: '/api/coarena'
+      fullPath: '/api/coarena'
+      preLoaderRoute: typeof ApiCoarenaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/e2b-run': {
+      id: '/api/e2b-run'
+      path: '/api/e2b-run'
+      fullPath: '/api/e2b-run'
+      preLoaderRoute: typeof ApiE2bRunRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/extract-doc': {
@@ -261,6 +301,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiBrowseRoute: ApiBrowseRoute,
   ApiChatRoute: ApiChatRoute,
   ApiChromiumRoute: ApiChromiumRoute,
+  ApiCoarenaRoute: ApiCoarenaRoute,
+  ApiE2bRunRoute: ApiE2bRunRoute,
   ApiExtractDocRoute: ApiExtractDocRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiImageRoute: ApiImageRoute,

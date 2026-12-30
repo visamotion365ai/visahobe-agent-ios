@@ -6,9 +6,9 @@ const App = lazy(() => import("@/grok/App"));
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "VisaHOBe Agent" },
+      { title: "VisaMOTion Agent" },
       { name: "description", content: "Real-time visa intelligence, document assessment, live browser, and specialized AI agents." },
-      { property: "og:title", content: "VisaHOBe Agent" },
+      { property: "og:title", content: "VisaMOTion Agent" },
       { property: "og:description", content: "Real-time visa intelligence, document assessment, and live browser agents." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

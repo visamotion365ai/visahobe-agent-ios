@@ -11,7 +11,7 @@ import ComputerPanel from "./components/ComputerPanel";
 import BotEditor from "./components/BotEditor";
 import ProfileView from "./components/ProfileView";
 import { OfflineIndicator } from "./components/PWAInstall";
-import MobileTabBar from "@/components/ios/MobileTabBar";
+import AppHeader from "@/components/ios/AppHeader";
 import ChatsList from "@/components/ios/ChatsList";
 import { hapticTap } from "@/lib/haptics";
 import { Compass } from "lucide-react";
@@ -224,11 +224,17 @@ export default function App() {
 
   return (
     <div
-      className="app-bg relative flex h-dvh w-full overflow-hidden md:gap-2.5 md:p-2.5"
+      className="app-bg with-header relative flex h-dvh w-full overflow-hidden md:gap-2.5 md:p-2.5"
       onTouchStart={onTouchStart}
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
+      {/* Fixed premium header: sidebar is the navigation, this is the wordmark bar */}
+      <AppHeader
+        onMenu={() => setRT({ drawer: true })}
+        onCreate={() => setEditor({ open: true, id: null })}
+      />
+
       {/* Airy white-first frosted ambient aura layers */}
       <div className="aurora-wave" />
       <div className="ambient-sheen" />
@@ -335,16 +341,6 @@ export default function App() {
       )}
 
       <BotEditor botId={editor.id} open={editor.open} onClose={() => setEditor({ open: false, id: null })} onCreated={selectBot} />
-
-      {/* iOS bottom tab bar on phones; the glass sidebar stays on desktop */}
-      {!wide && (
-        <MobileTabBar
-          value={section}
-          onChange={(next) => {
-            setSection(next);
-          }}
-        />
-      )}
 
       <OfflineIndicator />
 

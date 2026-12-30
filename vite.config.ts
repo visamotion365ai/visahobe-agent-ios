@@ -24,8 +24,12 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // SPA build: renders fully in the browser so it can be hosted statically
+    // (GitHub Pages preview). Server routes are not available in this mode.
+    spa: { enabled: true },
   },
   vite: {
+    base: "/visahobe-agent-ios/",
     server: {
       host: "0.0.0.0",
       port: 3000,
